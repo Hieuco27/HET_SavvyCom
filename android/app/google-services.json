@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "761316943756",
+    "project_id": "hetproject-2ab11",
+    "storage_bucket": "hetproject-2ab11.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:761316943756:android:6e5cc5c231d4e1fff358a9",
+        "android_client_info": {
+          "package_name": "com.example.het_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwxN0Jp9CT0kAQn1PzX6t6DyoFqupJ55Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
