@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:het_app/core/app_theme.dart';
 import 'package:het_app/home_screen/home_screen.dart';
+import 'package:het_app/login/login_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(const MainApp());
 }
 
@@ -14,20 +19,18 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.light(useMaterial3: true).copyWith(
-        primaryColor: Colors.red,
-        dividerColor: Colors.white,
-        colorScheme: ColorScheme.light(primary: Colors.red, outline: Colors.grey[400]),
-        chipTheme: const ChipThemeData(showCheckmark: false),
-      ),
+      theme: AppTheme.lightTheme,
       initialRoute: _initialRoute(),
-      getPages: [GetPage(name: '/home', page: () => HomeScreen())],
+      getPages: [
+        GetPage(name: '/home', page: () => HomeScreen()),
+        GetPage(name: '/login', page: () => const LoginScreen()),
+      ],
     );
   }
 }
 
 String _initialRoute() {
-  //var session = Get.find<Session>();
-  //return session.authenticated.value ? '/main' : '/login';
-  return '/home';
+  // TODO: Replace with session-based routing when authentication is implemented.
+  return '/login';
 }
+
