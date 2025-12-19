@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:het_app/core/app_theme.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:het_app/core/app_theme.dart' as AppTheme;
 import 'package:het_app/login/login_controller.dart';
+import 'package:het_app/core/app_colors.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -49,7 +51,7 @@ class _Background extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    return Container(
+    return Container( 
       color: AppColors.background,
       child: Stack(
         children: <Widget>[
@@ -60,7 +62,7 @@ class _Background extends StatelessWidget {
             child: CustomPaint(
               size: Size(size.width * 0.5, size.height * 0.3),
               painter: _TrianglePainter(
-                color: const Color.fromARGB(255, 22, 22, 36),
+                color: AppColors.backgroundLogin,
                 isTopLeft: true,
               ),
             ),
@@ -72,7 +74,7 @@ class _Background extends StatelessWidget {
             child: CustomPaint(
               size: Size(size.width * 0.5, size.height * 0.3),
               painter: _TrianglePainter(
-                color: const Color.fromARGB(255, 22, 22, 36),
+                color: AppColors.backgroundLogin,
                 isTopLeft: false,
               ),
             ),
@@ -124,7 +126,7 @@ class _LogoArea extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       // Logo image from assets. Replace path if your logo is in a different location.
-      child: Image.asset('assets/image/Logo.png', height: 140),
+      child: Image.asset('assets/image/Logo.png',height: 140,),
     );
   }
 }
@@ -132,14 +134,14 @@ class _LogoArea extends StatelessWidget {
 class _SocialButton extends StatelessWidget {
   const _SocialButton.apple({required this.onPressed})
     : label = 'Continue with Apple',
-      assetPath = 'assets/image/apple.png',
-      borderColor = const Color.fromARGB(255, 122, 122, 122),
+      assetPath = 'assets/image/apple.svg',
+      borderColor = AppColors.borderLogin,
       iconColor = Colors.white;
 
   const _SocialButton.google({required this.onPressed})
     : label = 'Continue with Google',
-      assetPath = 'assets/image/google.png',
-      borderColor = const Color.fromARGB(255, 122, 122, 122),
+      assetPath = 'assets/image/google.svg',
+      borderColor = AppColors.borderLogin,
       iconColor = null;
 
   final String label;
@@ -147,6 +149,7 @@ class _SocialButton extends StatelessWidget {
   final Color borderColor;
   final Color? iconColor;
   final VoidCallback onPressed;
+
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +167,7 @@ class _SocialButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Image.asset(assetPath, height: 20, color: iconColor),
+            SvgPicture.asset(assetPath, height: 20, color: iconColor),
             const SizedBox(width: 8),
             Text(
               label,
@@ -191,7 +194,7 @@ class _GetStartedButton extends StatelessWidget {
       height: 56,
       child: DecoratedBox(
         decoration: const BoxDecoration(
-          gradient: AppGradients.primaryButton,
+          gradient: AppTheme.AppGradients.primaryButton,
           borderRadius: BorderRadius.all(Radius.circular(12)),
         ),
         child: ElevatedButton(
@@ -207,7 +210,7 @@ class _GetStartedButton extends StatelessWidget {
             'GET STARTED',
             style: Theme.of(
               context,
-            ).textTheme.labelLarge?.copyWith(color: AppColors.buttonText),
+            ).textTheme.labelLarge?.copyWith(color: AppColors.textPrimary),
           ),
         ),
       ),

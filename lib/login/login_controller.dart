@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:het_app/repository/user_repository.dart';
 import 'package:flutter/material.dart';
+import 'package:het_app/notification_service/notification_service.dart';
 
 class LoginController extends GetxController {
   final UserRepository _repository = UserRepository();
@@ -10,10 +11,10 @@ class LoginController extends GetxController {
     try {
       isLoading.value = true;
       final userCredential = await _repository.signInWithGoogle();
-      _showSuccessSnackbar(userCredential.user);
+      NotificationService.onSuccess('Login successful');
       goToHome();
     } catch (e) {
-      _showErrorSnackbar(e.toString());
+      NotificationService.onError(e.toString());
     } finally {
       isLoading.value = false;
     }
@@ -25,22 +26,5 @@ class LoginController extends GetxController {
   void goToHome() {
     Get.offAllNamed('/home');
   }
-  void _showSuccessSnackbar(user ) {
-    Get.snackbar(
-      'Success',
-      'Login successful',
-      backgroundColor: Colors.green,
-      colorText: Colors.white,
-    );
-  }
-  void _showErrorSnackbar(String message){
-    Get.snackbar(
-      'Error',
-      message,
-      backgroundColor: Colors.red,
-      colorText: Colors.white,
-      snackPosition: SnackPosition.BOTTOM,
-    );
-  }
-
+  
 }
