@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:het_app/core/app_theme.dart';
+import 'package:het_app/core/app_colors.dart';
 
 /// Settings screen matching the provided mock: gradient with emoji header,
 /// curved body, profile card, upgrade CTA, and action tiles.
@@ -183,7 +184,7 @@ class _ActionButton extends StatelessWidget {
     return Container(
       height: 64,
       decoration: BoxDecoration(
-        color: AppColors.backgroundAccent.withOpacity(0.9),
+        color: AppColors.surface.withOpacity(0.9),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.border.withOpacity(0.6)),
       ),

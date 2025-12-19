@@ -1,33 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:het_app/core/app_colors.dart';
 
-/// Centralized color definitions for the app.
-
-/// Reusable gradient definitions for buttons and other widgets.
 class AppGradients {
   AppGradients._();
+
   /// Primary button gradient (orange to light orange)
   static const LinearGradient primaryButton = LinearGradient(
-    colors: <Color>[
-      AppColors.gradientStart,
-      AppColors.gradientEnd,
-    ],
+    colors: <Color>[AppColors.gradientStart, AppColors.gradientEnd],
   );
 }
 
-/// Reusable gradient definitions.
-class AppGradients {
-  AppGradients._();
-
-  static const LinearGradient primaryButton = LinearGradient(
-    colors: <Color>[
-      AppColors.gradientStart,
-      Color.from(alpha: 1, red: 0.941, green: 0.643, blue: 0.475),
-    ],
-  );
-}
-
-/// Application themes.
 class AppTheme {
   AppTheme._();
 
@@ -67,10 +49,7 @@ class AppTheme {
           letterSpacing: 1.1,
         ),
       ),
-      chipTheme: base.chipTheme.copyWith(
-        showCheckmark: false,
-      ),
+      chipTheme: base.chipTheme.copyWith(showCheckmark: false),
     );
   }
 }
-
