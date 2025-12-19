@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:het_app/home_screen/home_screen.dart';
 import 'package:het_app/repository/user_repository.dart';
 import 'package:flutter/material.dart';
 
@@ -8,19 +7,15 @@ class LoginController extends GetxController {
   final RxBool isLoading = false.obs;
 
   Future<void> signInWithGoogle() async {
-    try{
-      isLoading.value= true;
-      final userCredential = await UserRepository().signInWithGoogle();
-      if(userCredential != null) {
-        _showSuccessSnackbar(userCredential.user);
-        goToHome();
-      }
-    }
-    catch(e) {
+    try {
+      isLoading.value = true;
+      final userCredential = await _repository.signInWithGoogle();
+      _showSuccessSnackbar(userCredential.user);
+      goToHome();
+    } catch (e) {
       _showErrorSnackbar(e.toString());
-    }
-    finally {
-      isLoading.value= false;
+    } finally {
+      isLoading.value = false;
     }
   }
 
