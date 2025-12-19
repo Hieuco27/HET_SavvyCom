@@ -15,6 +15,18 @@ class AppGradients {
   );
 }
 
+/// Reusable gradient definitions.
+class AppGradients {
+  AppGradients._();
+
+  static const LinearGradient primaryButton = LinearGradient(
+    colors: <Color>[
+      AppColors.gradientStart,
+      Color.from(alpha: 1, red: 0.941, green: 0.643, blue: 0.475),
+    ],
+  );
+}
+
 /// Application themes.
 class AppTheme {
   AppTheme._();
