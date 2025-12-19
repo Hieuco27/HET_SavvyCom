@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "496499097908",
+    "project_id": "het-lite",
+    "storage_bucket": "het-lite.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:496499097908:android:969569048882b974396561",
+        "android_client_info": {
+          "package_name": "com.savvycom.het_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "496499097908-lqt0nuapngod13b1fasv6tqkc7u6uu30.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0XzSYLbL8eQMe-WjCEgx561z2oC0aHTM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "496499097908-lqt0nuapngod13b1fasv6tqkc7u6uu30.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

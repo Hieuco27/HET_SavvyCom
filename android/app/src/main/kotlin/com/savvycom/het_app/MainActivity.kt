@@ -1,5 +1,6 @@
-package com.example.het_app
+package com.savvycom.het_app
 
 import io.flutter.embedding.android.FlutterActivity
 
 class MainActivity : FlutterActivity()
+
