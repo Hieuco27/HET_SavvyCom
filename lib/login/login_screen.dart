@@ -24,8 +24,6 @@ class LoginScreen extends StatelessWidget {
                   const _LogoArea(),
                   const SizedBox(height: 56),
                   Text('Login', style: Theme.of(context).textTheme.titleLarge),
-                  // if (!Platform.isAndroid) _SocialButton.apple(onPressed: controller.signInWithApple),
-                  // if (!Platform.isAndroid) const SizedBox(height: 16),
                   const SizedBox(height: 32),
                   // _SocialButton.apple(onPressed: controller.signInWithApple),
                   // const SizedBox(height: 16),
@@ -33,7 +31,6 @@ class LoginScreen extends StatelessWidget {
                   if (!Platform.isAndroid)
                     _SocialButton.apple(onPressed: controller.signInWithApple),
                   if (!Platform.isAndroid) const SizedBox(height: 16),
-
                   _SocialButton.google(onPressed: controller.signInWithGoogle),
                   const SizedBox(height: 50),
                   _GetStartedButton(onPressed: controller.goToHome),
@@ -194,12 +191,7 @@ class _GetStartedButton extends StatelessWidget {
       height: 56,
       child: DecoratedBox(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: <Color>[
-              AppColors.gradientStart,
-              Color.from(alpha: 1, red: 0.941, green: 0.643, blue: 0.475),
-            ],
-          ),
+          gradient: AppGradients.primaryButton,
           borderRadius: BorderRadius.all(Radius.circular(12)),
         ),
         child: ElevatedButton(

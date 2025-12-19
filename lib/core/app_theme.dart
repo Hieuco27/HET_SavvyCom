@@ -21,6 +21,23 @@ class AppColors {
   static const Color gradientEnd = Color(0xFFF76B1C);
 }
 
+/// Reusable gradient definitions for buttons and other widgets.
+class AppGradients {
+  AppGradients._();
+
+  /// Primary button gradient (orange to light orange)
+  static const LinearGradient primaryButton = LinearGradient(
+    colors: <Color>[
+      AppColors.gradientStart,
+      Color.from(alpha: 1, red: 0.941, green: 0.643, blue: 0.475),
+    ],
+  );
+
+  /// Alternative gradient configurations can be added here
+  /// Example:
+  /// static const LinearGradient secondaryButton = LinearGradient(...);
+}
+
 /// Application themes.
 class AppTheme {
   AppTheme._();
