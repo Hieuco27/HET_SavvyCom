@@ -10,10 +10,20 @@ class AppGradients {
   static const LinearGradient primaryButton = LinearGradient(
     colors: <Color>[
       AppColors.gradientStart,
-      AppColors.gradientEnd,
+      AppColors.gradientStart,
     ],
   );
 }
+ class AppGradientsUpgradeToPro {
+  AppGradientsUpgradeToPro._();
+  static const LinearGradient gradientUpgradeToPro = LinearGradient(
+    colors: <Color>[
+      AppColors.gradientUpgradeToProStart,
+      AppColors.gradientUpgradeToProEnd,
+    ],
+  );
+ }
+
 
 /// Application themes.
 class AppTheme {

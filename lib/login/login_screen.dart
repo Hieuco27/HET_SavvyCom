@@ -51,8 +51,8 @@ class _Background extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    return Container( 
-      color: AppColors.background,
+    return Container(
+      color: const Color.fromARGB(255, 0, 0, 0),
       child: Stack(
         children: <Widget>[
           // Triangle at top left
@@ -96,7 +96,6 @@ class _TrianglePainter extends CustomPainter {
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.fill;
-
     final path = Path();
     if (isTopLeft) {
       // Triangle from top-left corner
@@ -111,7 +110,6 @@ class _TrianglePainter extends CustomPainter {
       path.lineTo(0, size.height);
       path.close();
     }
-
     canvas.drawPath(path, paint);
   }
 
@@ -126,7 +124,7 @@ class _LogoArea extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       // Logo image from assets. Replace path if your logo is in a different location.
-      child: Image.asset('assets/image/Logo.png',height: 140,),
+      child: Image.asset('assets/image/Logo.png', height: 140),
     );
   }
 }
@@ -149,7 +147,6 @@ class _SocialButton extends StatelessWidget {
   final Color borderColor;
   final Color? iconColor;
   final VoidCallback onPressed;
-
 
   @override
   Widget build(BuildContext context) {

@@ -8,13 +8,10 @@ class Result<T> {
     this.message,
     required this.isSuccess,
   });
-
   /// Non-null when the call is successful.
   final T? data;
-
   /// Optional error message when the call fails.
   final String? message;
-
   /// Convenience flag to check success without looking at [data] or [message].
   final bool isSuccess;
 
