@@ -35,5 +35,4 @@ class NotificationService {
       colorText: Colors.white,
     );
   }
-  
 }

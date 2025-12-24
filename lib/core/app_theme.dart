@@ -6,9 +6,22 @@ class AppGradients {
 
   /// Primary button gradient (orange to light orange)
   static const LinearGradient primaryButton = LinearGradient(
-    colors: <Color>[AppColors.gradientStart, AppColors.gradientEnd],
+    colors: <Color>[
+      AppColors.gradientStart,
+      AppColors.gradientEnd,
+    ],
   );
 }
+ class AppGradientsUpgradeToPro {
+  AppGradientsUpgradeToPro._();
+  static const LinearGradient gradientUpgradeToPro = LinearGradient(
+    colors: <Color>[
+      AppColors.gradientUpgradeToProStart,
+      AppColors.gradientUpgradeToProEnd,
+    ],
+  );
+ }
+
 
 class AppTheme {
   AppTheme._();
